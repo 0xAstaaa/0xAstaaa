@@ -356,7 +356,7 @@ def render_stats(stats):
         body.append('<rect%s x="%d" y="%d" width="6" height="8" '
                     'fill="%s"/>' % (cls, ax + 1 + k * 8, by, colour))
     body.append(text("XP " + fmt(stats["lifetime"]["contributions"]),
-                     ax, by + 16, 1, C["muted"]))
+                     ax, by + 16, 2, C["muted"]))
 
     # Stat rows.
     life = stats["lifetime"]
@@ -422,7 +422,7 @@ def render_languages(stats):
 
     scope = ("PUBLIC + PRIVATE REPOS" if stats["repos"]["private_seen"]
              else "PUBLIC REPOS")
-    body.append(text("BY CODE SIZE · " + scope, 22, BODY_Y + 6 + 6 * 26, 1,
+    body.append(text("BY CODE SIZE · " + scope, 22, BODY_Y + 2 + 6 * 26, 2,
                      C["muted"]))
     return shell(w, h, "LANGUAGES", "TOP %d" % len(languages), body,
                  "%s top languages" % stats["username"])
@@ -456,7 +456,7 @@ def render_activity(stats):
     cell, pitch = 13, 15
     w = 880
     grid_w = len(weeks) * pitch - 2
-    label_w = 26
+    label_w = 42
     gx = (w - (label_w + grid_w)) // 2 + label_w
     body = []
 
@@ -490,8 +490,8 @@ def render_activity(stats):
     body.append(dotted(22, w - 22, sep_y, C["dim"]))
 
     # Month and weekday labels.
-    my = sep_y + 14
-    gy = my + 14
+    my = sep_y + 12
+    gy = my + 22
     months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",
               "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
     seen = set()
@@ -499,10 +499,10 @@ def render_activity(stats):
         year, month, day = (int(p) for p in week[0]["date"].split("-"))
         if day <= 7 and month not in seen and index < len(weeks) - 2:
             seen.add(month)
-            body.append(text(months[month - 1], gx + index * pitch, my, 1,
+            body.append(text(months[month - 1], gx + index * pitch, my, 2,
                              C["muted"]))
     for weekday, label in ((1, "MON"), (3, "WED"), (5, "FRI")):
-        body.append(text(label, gx - label_w, gy + weekday * pitch + 3, 1,
+        body.append(text(label, gx - label_w, gy + weekday * pitch - 1, 2,
                          C["muted"]))
 
     # Contribution grid, one column per week.
@@ -524,18 +524,18 @@ def render_activity(stats):
 
     # Footer: note and legend.
     fy = gy + 7 * pitch + 10
-    body.append(text("PUBLIC + PRIVATE ACTIVITY · REPO NAMES AND CODE "
-                     "NEVER EXPOSED", gx - label_w, fy + 1, 1, C["muted"]))
+    body.append(text("PUBLIC + PRIVATE \u00b7 NO REPO NAMES OR CODE"
+                     , gx - label_w, fy, 2, C["muted"]))
     right = gx + grid_w
-    more_w = text_w("MORE", 1)
-    lx = right - more_w - 6 - 5 * 12
-    body.append(text("LESS", lx - 6, fy + 1, 1, C["muted"], anchor="end"))
+    more_w = text_w("MORE", 2)
+    lx = right - more_w - 8 - 5 * 16
+    body.append(text("LESS", lx - 8, fy, 2, C["muted"], anchor="end"))
     for level in range(5):
-        body.append('<rect x="%d" y="%d" width="9" height="9" fill="%s"/>'
-                    % (lx + level * 12, fy, LEVELS[level]))
-    body.append(text("MORE", right, fy + 1, 1, C["muted"], anchor="end"))
+        body.append('<rect x="%d" y="%d" width="13" height="13" fill="%s"/>'
+                    % (lx + level * 16, fy, LEVELS[level]))
+    body.append(text("MORE", right, fy, 2, C["muted"], anchor="end"))
 
-    h = fy + 9 + 22
+    h = fy + 14 + 22
     updated = "UPDATED " + stats["generated_at"][:10]
     return shell(w, h, "ACTIVITY", updated, body,
                  "%s contribution activity" % stats["username"])
