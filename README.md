@@ -21,6 +21,11 @@
   <img height="280em" src="https://www.gitskins.com/api/section/heatmap?username=0xastaaa&theme=github-dark&mode=dark" alt="0xastaaa's Activity Graph" />
 </p>
 
+## 🔥 Contributions (public + private)
+<p align="center">
+  <img src="./contribution-stats.svg" alt="Commit and contribution summary including private repositories" width="100%" />
+</p>
+
 ## 🛠️ Languages & Tools
 
 > ## Programming Languages
