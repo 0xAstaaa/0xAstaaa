@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="426" height="244" viewBox="0 0 426 244" shape-rendering="crispEdges" role="img" aria-label="0xAstaaa top languages">
-<style>.cur{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}.pop{animation:pop .35s steps(3) both}@keyframes pop{0%{opacity:0}100%{opacity:1}}@media (prefers-reduced-motion:reduce){.cur,.pop{animation:none}}</style>
-<defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#ffffff" fill-opacity="0.04"/></pattern></defs>
+<style>.cur{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}.pop{animation:pop .35s steps(3) both}@keyframes pop{0%{opacity:0}100%{opacity:1}}.tw{animation:tw 3.2s steps(1) infinite}@keyframes tw{50%{opacity:.15}}.typ{animation:typ .12s linear both}@keyframes typ{0%,90%{opacity:0}100%{opacity:1}}@media (prefers-reduced-motion:reduce){.cur,.pop,.tw,.typ{animation:none}}</style>
+<defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#ffffff" fill-opacity="0.04"/></pattern><clipPath id="inner"><polygon points="9,3 411,3 411,6 414,6 414,9 417,9 417,229 414,229 414,232 411,232 411,235 9,235 9,232 6,232 6,229 3,229 3,9 6,9 6,6 9,6"/></clipPath></defs>
 <polygon points="12,6 420,6 420,9 423,9 423,12 426,12 426,238 423,238 423,241 420,241 420,244 12,244 12,241 9,241 9,238 6,238 6,12 9,12 9,9 12,9" fill="#0e4429"/>
 <polygon points="6,0 414,0 414,3 417,3 417,6 420,6 420,232 417,232 417,235 414,235 414,238 6,238 6,235 3,235 3,232 0,232 0,6 3,6 3,3 6,3" fill="#30363d"/>
 <polygon points="9,3 411,3 411,6 414,6 414,9 417,9 417,229 414,229 414,232 411,232 411,235 9,235 9,232 6,232 6,229 3,229 3,9 6,9 6,6 9,6" fill="#0d1117"/>
