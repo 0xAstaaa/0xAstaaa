@@ -31,6 +31,12 @@ import time
 import urllib.error
 import urllib.request
 
+# Text for the header banner. Edit freely; the bitmap font is uppercase.
+HEADER_GREETING = "HEY, I'M "
+HEADER_NAME = "0XASTA"
+# Shown under the name when no language data is available yet.
+HEADER_FALLBACK = "I LOVE TECHNOLOGY NO MATTER WHO IS THE PUBLISHER."
+
 API_URL = "https://api.github.com/graphql"
 USER_AGENT = "pixel-profile-cards"
 
@@ -153,7 +159,12 @@ ICONS = {
     "trophy": ".yyyyyyy.|y.yyyyy.y|y.yyyyy.y|.y.yyy.y.|...yyy...|"
               "....y....|....y....|..ooooo..|..ooooo..",
 }
-ICON_FIXED = {"o": C["orange"], "y": C["yellow"]}
+ICONS["linkedin"] = ("bbbbbbbbb|bwbbbbbbb|bbbbbbbbb|bwbwwwbbb|bwbwbbwbb|"
+                     "bwbwbbwbb|bwbwbbwbb|bwbwbbwbb|bbbbbbbbb")
+ICONS["mail"] = (".........|#########|##.....##|#.#...#.#|#..#.#..#|"
+                 "#...#...#|#.......#|#########|.........")
+ICON_FIXED = {"o": C["orange"], "y": C["yellow"], "b": "#0a66c2",
+              "w": "#ffffff"}
 
 # --------------------------------------------------------------------------
 # Low-level drawing
@@ -245,7 +256,12 @@ STYLE = (
     "@keyframes blink{50%{opacity:0}}"
     ".pop{animation:pop .35s steps(3) both}"
     "@keyframes pop{0%{opacity:0}100%{opacity:1}}"
-    "@media (prefers-reduced-motion:reduce){.cur,.pop{animation:none}}"
+    ".tw{animation:tw 3.2s steps(1) infinite}"
+    "@keyframes tw{50%{opacity:.15}}"
+    ".typ{animation:typ .12s linear both}"
+    "@keyframes typ{0%,90%{opacity:0}100%{opacity:1}}"
+    "@media (prefers-reduced-motion:reduce){.cur,.pop,.tw,.typ"
+    "{animation:none}}"
     "</style>"
 )
 
@@ -253,10 +269,10 @@ SHADOW = 6
 BODY_Y = 50
 
 
-def shell(w, h, title, right, body, label):
-    """Wrap card content in the shared pixel window frame."""
+def frame(w, h, label, defs=""):
+    """Opening tags plus the shadow, border and background of a window."""
     u = 3
-    out = [
+    return [
         '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" '
         'viewBox="0 0 %d %d" shape-rendering="crispEdges" role="img" '
         'aria-label="%s">' % (w + SHADOW, h + SHADOW, w + SHADOW,
@@ -264,13 +280,21 @@ def shell(w, h, title, right, body, label):
         STYLE,
         '<defs><pattern id="dots" width="8" height="8" '
         'patternUnits="userSpaceOnUse"><rect width="2" height="2" '
-        'fill="#ffffff" fill-opacity="0.04"/></pattern></defs>',
+        'fill="#ffffff" fill-opacity="0.04"/></pattern>'
+        '<clipPath id="inner"><polygon points="%s"/></clipPath>%s</defs>'
+        % (stepped(3, 3, w - 6, h - 6, u), defs),
         '<polygon points="%s" fill="%s"/>' % (
             stepped(SHADOW, SHADOW, w, h, u), C["shadow"]),
         '<polygon points="%s" fill="%s"/>' % (stepped(0, 0, w, h, u),
                                                C["border"]),
         '<polygon points="%s" fill="%s"/>' % (
             stepped(3, 3, w - 6, h - 6, u), C["bg"]),
+    ]
+
+
+def shell(w, h, title, right, body, label):
+    """Wrap card content in the shared pixel window frame."""
+    out = frame(w, h, label) + [
         '<rect x="9" y="9" width="%d" height="%d" fill="url(#dots)"/>' % (
             w - 18, h - 18),
         # Title bar.
@@ -515,6 +539,161 @@ def render_activity(stats):
     updated = "UPDATED " + stats["generated_at"][:10]
     return shell(w, h, "ACTIVITY", updated, body,
                  "%s contribution activity" % stats["username"])
+
+
+def typed(value, x, y, s, fill, start_ms, step_ms):
+    """Text that appears one character at a time, like it is being typed."""
+    out = []
+    cursor = x
+    for index, ch in enumerate(value.upper()):
+        if index:
+            cursor += s  # letter spacing
+        if ch != " ":
+            out.append('<g class="typ" style="animation-delay:%dms">%s</g>'
+                       % (start_ms + index * step_ms,
+                          text(ch, cursor, y, s, fill)))
+        cursor += text_w(ch, s)
+    return "".join(out), cursor
+
+
+def moon(x, y, s):
+    """Pixel crescent: a disc with an offset disc taken out of it."""
+    n = 12
+    grid = []
+    for r in range(n):
+        row = []
+        for c in range(n):
+            inside = (c - 5.5) ** 2 + (r - 5.5) ** 2 <= 5.6 ** 2
+            bite = (c - 8.4) ** 2 + (r - 3.6) ** 2 <= 5.0 ** 2
+            row.append("#e8dfc4" if inside and not bite else None)
+        grid.append(row)
+    return pixel_grid(grid, x, y, s)
+
+
+def render_header(stats=None):
+    """Wide pixel banner: night sky, skyline, name and a typed tagline."""
+    import random
+
+    rng = random.Random(1337)  # fixed seed: the scene never jumps around
+    w, h = 880, 250
+    sky = [("#0a0e17", 0), ("#0c1220", 60), ("#0f182b", 112),
+           ("#121e35", 166)]
+
+    # Checkerboard dither patterns where one sky band meets the next.
+    defs = "".join(
+        '<pattern id="d%d" width="4" height="4" patternUnits="userSpaceOnUse">'
+        '<rect width="4" height="4" fill="%s"/><rect width="2" height="2" '
+        'fill="%s"/><rect x="2" y="2" width="2" height="2" fill="%s"/>'
+        '</pattern>' % (i, sky[i][0], sky[i + 1][0], sky[i + 1][0])
+        for i in range(len(sky) - 1))
+
+    title = HEADER_GREETING + HEADER_NAME
+    languages = (stats or {}).get("languages") or []
+    tagline = (" \u00b7 ".join(l["name"] for l in languages[:4])
+               if languages else HEADER_FALLBACK)
+
+    out = frame(w, h, "Hey, I'm %s" % HEADER_NAME.title(), defs)
+    scene = []
+    for index, (colour, top) in enumerate(sky):
+        bottom = sky[index + 1][1] if index + 1 < len(sky) else h
+        scene.append('<rect x="0" y="%d" width="%d" height="%d" fill="%s"/>'
+                     % (top, w, bottom - top, colour))
+        if index:
+            scene.append('<rect x="0" y="%d" width="%d" height="8" '
+                         'fill="url(#d%d)"/>' % (top - 4, w, index - 1))
+
+    # Keep stars off the text so nothing ever overlaps it.
+    scale = 7
+    title_w = text_w(title, scale)
+    tx = (w - title_w) // 2
+    ty = 50
+    tag_w = text_w(tagline, 2)
+    gx = (w - tag_w) // 2
+    gy = 128
+    keep_out = [(tx - 16, ty - 12, tx + title_w + 24, ty + 7 * scale + 14),
+                (gx - 16, gy - 10, gx + tag_w + 30, gy + 24),
+                (742, 18, 812, 82)]
+
+    def clear(x, y):
+        return not any(a <= x <= c and b <= y <= d for a, b, c, d in keep_out)
+
+    placed = 0
+    while placed < 90:
+        x, y = rng.randrange(12, w - 12), rng.randrange(12, 160)
+        if not clear(x, y):
+            continue
+        placed += 1
+        big = rng.random() < 0.16
+        colour = rng.choice(["#e6edf3", "#c9d1d9", "#a5d6ff", "#ffe8a3"])
+        delay = rng.randrange(0, 3200)
+        cls = ' class="tw" style="animation-delay:%dms"' % delay \
+            if rng.random() < 0.55 else ""
+        if big:  # four-point sparkle
+            d = ("M%d %dh2v2h-2z M%d %dh2v2h-2z M%d %dh2v2h-2z "
+                 "M%d %dh2v2h-2z M%d %dh2v2h-2z" % (
+                     x, y - 2, x - 2, y, x, y, x + 2, y, x, y + 2))
+        else:
+            d = "M%d %dh2v2h-2z" % (x, y)
+        scene.append('<path%s fill="%s" d="%s"/>' % (cls, colour, d))
+
+    scene.append(moon(752, 26, 4))
+
+    # Skyline: a hazy back row, then a darker front row with lit windows.
+    for layer, (colour, low, high) in enumerate(
+            (("#0b1322", 34, 74), ("#070b13", 16, 52))):
+        x = -rng.randrange(0, 20)
+        while x < w:
+            bw = rng.randrange(26, 60) if layer == 0 else rng.randrange(30, 72)
+            bh = rng.randrange(low, high)
+            scene.append('<rect x="%d" y="%d" width="%d" height="%d" '
+                         'fill="%s"/>' % (x, h - bh, bw, bh, colour))
+            if layer == 1:
+                for wy in range(h - bh + 6, h - 6, 9):
+                    for wx in range(x + 5, x + bw - 6, 9):
+                        if rng.random() < 0.16:
+                            cls = (' class="tw" style="animation-delay:%dms"'
+                                   % rng.randrange(0, 6000)
+                                   if rng.random() < 0.25 else "")
+                            scene.append(
+                                '<rect%s x="%d" y="%d" width="4" height="4" '
+                                'fill="%s"/>' % (cls, wx, wy, rng.choice(
+                                    ["#e3b341", "#f0883e", "#ffe8a3"])))
+            x += bw + rng.randrange(0, 6)
+
+    out.append('<g clip-path="url(#inner)">%s</g>' % "".join(scene))
+
+    # Name with a hard pixel shadow; the name itself in terminal green.
+    out.append(text(title, tx + 6, ty + 6, scale, C["shadow"]))
+    out.append(text(HEADER_GREETING, tx, ty, scale, C["text"]))
+    name_x = tx + text_w(HEADER_GREETING, scale) + scale
+    out.append(text(HEADER_NAME, name_x, ty, scale, C["green"]))
+
+    typed_svg, end_x = typed(tagline, gx, gy, 2, "#9da7b3", 500, 45)
+    out.append(typed_svg)
+    out.append('<rect class="cur" x="%d" y="%d" width="10" height="14" '
+               'fill="%s"/>' % (end_x + 6, gy, C["green"]))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
+def render_button(icon_name, label, colour):
+    """Small pixel button for a contact link."""
+    w, h = 196, 46
+    out = frame(w, h, label.title())
+    out.append(icon(icon_name, 18, 14, 2, colour))
+    out.append(text(label, 48, 16, 2, C["text"]))
+    out.append(text(">", w - 18, 16, 2, C["green"], anchor="end"))
+    out.append("</svg>\n")
+    return "\n".join(out)
+
+
+def static_graphics(stats=None):
+    """Graphics that need no API data (the header can use it if present)."""
+    return {
+        "header.svg": render_header(stats),
+        "btn-linkedin.svg": render_button("linkedin", "LINKEDIN", ""),
+        "btn-email.svg": render_button("mail", "EMAIL", C["orange"]),
+    }
 
 
 # --------------------------------------------------------------------------
@@ -805,6 +984,7 @@ def write_cards(stats, out_dir):
         "languages.svg": render_languages(stats),
         "activity.svg": render_activity(stats),
     }
+    cards.update(static_graphics(stats))
     for name, svg in cards.items():
         with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f:
             f.write(svg)
@@ -817,6 +997,22 @@ def write_cards(stats, out_dir):
 
 
 def main():
+    out_dir = os.environ.get("OUT_DIR", "assets")
+    if "--static" in sys.argv:
+        # Header and buttons only; reuse saved data for the tagline if any.
+        saved = os.path.join(out_dir, "profile.json")
+        stats = None
+        if os.path.exists(saved):
+            with open(saved, encoding="utf-8") as handle:
+                stats = json.load(handle)
+        os.makedirs(out_dir, exist_ok=True)
+        for name, svg in static_graphics(stats).items():
+            with open(os.path.join(out_dir, name), "w",
+                      encoding="utf-8") as handle:
+                handle.write(svg)
+            print("Wrote " + os.path.join(out_dir, name))
+        return 0
+
     token = os.environ.get("GH_TOKEN", "").strip()
     if not token:
         print("GH_TOKEN is not set. Pass the STATS_TOKEN secret in as "
@@ -826,7 +1022,6 @@ def main():
     if not login:
         login = graphql("query { viewer { login } }", {},
                         token)["viewer"]["login"]
-    out_dir = os.environ.get("OUT_DIR", "assets")
 
     print("Collecting data for %s" % login)
     stats = collect(login, token)

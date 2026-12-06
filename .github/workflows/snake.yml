@@ -1,32 +1,42 @@
-name: Generate snake animation
+name: Snake
 
 on:
-  schedule: # execute every 12 hours
-    - cron: "* */12 * * *"
-
+  schedule:
+    # Daily at 03:41 UTC, after the profile cards refresh. The old
+    # "* */12 * * *" ran every minute for two hours a day.
+    - cron: "41 3 * * *"
   workflow_dispatch:
-
   push:
     branches:
-    - main
+      - main
+    paths:
+      - ".github/workflows/snake.yml"
+
+concurrency:
+  group: snake
+  cancel-in-progress: true
 
 jobs:
   generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
 
     steps:
-      - name: generate snake.svg
+      - name: Generate the snake
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
-          outputs: dist/snake.svg?palette=github-dark
+          # The profile token sees private contributions too, so the snake
+          # eats the same grid the activity card shows. Falls back to the
+          # workflow token if the secret is missing.
+          github_token: ${{ secrets.STATS_TOKEN }}
+          outputs: |
+            dist/snake.svg?palette=github-dark&color_snake=#e3b341&color_dots=#161b22,#0e4429,#006d32,#26a641,#39d353
 
-
-      - name: push snake.svg to the output branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+      - name: Publish to the snake-output branch
+        uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: snake-output
           build_dir: dist
