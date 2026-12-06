@@ -5,25 +5,13 @@
 ## 📌 About Me
 - 💡 <em>I love technology no matter who is the publisher.</em>
 
-## 📊 GitHub Stats & Trophies
+## 📊 GitHub Stats
 <p align="center">
-  <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=0xastaaa"><img src="https://www.gitskins.com/api/section/stats?username=0xastaaa&theme=github-dark&mode=dark" alt="0xastaaa's GitHub Stats" width="49%" /></a>
-  <img src="https://streak-stats.demolab.com/?user=0xastaaa&theme=nightowl&hide_border=true&cache_seconds=86400" alt="0xastaaa's GitHub Streak" width="49%" />
-</p>
-
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/stack?username=0xastaaa&theme=github-dark&mode=dark" alt="Top Languages" />
+  <img src="./assets/stats.svg" alt="0xAstaaa's GitHub stats" width="49%" />
+  <img src="./assets/languages.svg" alt="0xAstaaa's top languages" width="49%" />
 </p>
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/stats?username=0xastaaa&theme=github-dark&mode=dark" alt="0xAsta's GitHub Trophies" />
-</p>
-<p align="center">
-  <img height="280em" src="https://www.gitskins.com/api/section/heatmap?username=0xastaaa&theme=github-dark&mode=dark" alt="0xastaaa's Activity Graph" />
-</p>
-
-## 🔥 Contributions (public + private)
-<p align="center">
-  <img src="./contribution-stats.svg" alt="Commit and contribution summary including private repositories" width="100%" />
+  <img src="./assets/activity.svg" alt="0xAstaaa's contribution activity, public and private" width="98%" />
 </p>
 
 ## 🛠️ Languages & Tools
@@ -48,12 +36,6 @@
 
 ## 🔗 Connect with Me
 <p align="center"><a href="https://www.linkedin.com/in/your-handle" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/LinkedIN.svg" alt="LinkedIN" width="40" height="40" style="margin: 0 8px;"/></a> <a href="mailto:you@example.com" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/Gmail.svg" alt="Gmail" width="40" height="40" style="margin: 0 8px;"/></a></p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/heatmap?username=0xastaaa&theme=github-dark&mode=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/heatmap?username=0xastaaa&theme=github-dark&mode=dark" />
-  <img alt="github-snake" src="https://www.gitskins.com/api/section/heatmap?username=0xastaaa&theme=github-dark&mode=dark" />
-</picture>
 
 <div align="center">
   <!---->

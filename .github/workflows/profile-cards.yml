@@ -1,8 +1,8 @@
-name: Contribution stats (public + private)
+name: Pixel profile cards
 
 on:
   schedule:
-    # Daily at 03:17 UTC. An off-the-hour minute avoids GitHub's busiest
+    # Daily at 03:17 UTC; an off-the-hour minute avoids GitHub's busiest
     # scheduling window, where runs are often delayed.
     - cron: "17 3 * * *"
   workflow_dispatch:
@@ -10,11 +10,11 @@ on:
     branches:
       - main
     paths:
-      - ".github/scripts/contribution_stats.py"
-      - ".github/workflows/contribution-stats.yml"
+      - ".github/scripts/profile_cards.py"
+      - ".github/workflows/profile-cards.yml"
 
 concurrency:
-  group: contribution-stats
+  group: profile-cards
   cancel-in-progress: true
 
 jobs:
@@ -33,31 +33,35 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Pillow (pixelates the avatar)
+        run: python3 -m pip install --quiet pillow
+
       - name: Verify the token secret is present
         env:
           GH_TOKEN: ${{ secrets.STATS_TOKEN }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo "::error::The STATS_TOKEN secret is not set. Create a" \
-              "personal access token with the read:user scope and add it" \
-              "under Settings > Secrets and variables > Actions as STATS_TOKEN."
+            echo "::error::The STATS_TOKEN secret is not set. Create a classic" \
+              "personal access token with the read:user scope and add it under" \
+              "Settings > Secrets and variables > Actions > Secrets."
             exit 1
           fi
 
-      - name: Generate the contribution card
+      - name: Render the cards
         env:
           GH_USERNAME: ${{ github.repository_owner }}
           GH_TOKEN: ${{ secrets.STATS_TOKEN }}
-        run: python3 .github/scripts/contribution_stats.py
+          OUT_DIR: assets
+        run: python3 .github/scripts/profile_cards.py
 
-      - name: Commit the refreshed card
+      - name: Commit the refreshed cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add contribution-stats.svg contribution-stats.json
+          git add assets/
           if git diff --cached --quiet; then
-            echo "No change in the contribution stats."
+            echo "Cards unchanged."
           else
-            git commit -m "chore: refresh contribution stats"
+            git commit -m "chore: refresh profile cards"
             git push
           fi
