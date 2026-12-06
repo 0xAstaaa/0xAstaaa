@@ -233,14 +233,31 @@ def escape(text: str) -> str:
             .replace(">", "&gt;").replace('"', "&quot;"))
 
 
-def group(count: int, maximum: int) -> int:
+def quartiles(counts) -> tuple:
+    """Cutoffs splitting the active days into four roughly even bands.
+
+    Scaling against the busiest day instead would flatten the whole year
+    whenever a single outlier day is far above the rest.
+    """
+    active = sorted(count for count in counts if count > 0)
+    if not active:
+        return (1, 2, 3)
+
+    def at(fraction: float) -> int:
+        return active[min(len(active) - 1, int(len(active) * fraction))]
+
+    first = at(0.25)
+    second = max(at(0.50), first + 1)
+    third = max(at(0.75), second + 1)
+    return (first, second, third)
+
+
+def group(count: int, cutoffs: tuple) -> int:
     """Bucket a day's contribution count into one of five intensity levels."""
     if count <= 0:
         return 0
-    if maximum <= 1:
-        return 4
-    for level, cutoff in enumerate((0.25, 0.50, 0.75), start=1):
-        if count <= maximum * cutoff:
+    for level, cutoff in enumerate(cutoffs, start=1):
+        if count <= cutoff:
             return level
     return 4
 
@@ -258,7 +275,7 @@ def render(stats: dict) -> str:
     height = grid_y + 7 * PITCH - GAP + 46
 
     counts = [day["count"] for week in weeks for day in week]
-    maximum = max(counts) if counts else 0
+    cutoffs = quartiles(counts)
     active_days = sum(1 for count in counts if count > 0)
 
     parts = []
@@ -266,7 +283,7 @@ def render(stats: dict) -> str:
     # Day cells.
     for index, week in enumerate(weeks):
         for day in week:
-            level = group(day["count"], maximum)
+            level = group(day["count"], cutoffs)
             x = grid_x + index * PITCH
             y = grid_y + day["weekday"] * PITCH
             stroke = ""
@@ -350,7 +367,7 @@ def render(stats: dict) -> str:
 
     updated = stats["generated_at"][:10]
 
-    return """<svg xmlns="http://www.w3.org/2000/svg" width="100%%" \
+    return """<svg xmlns="http://www.w3.org/2000/svg" width="100%" \
 viewBox="0 0 {width} {height}" role="img" \
 aria-label="{user} contribution summary including private activity">
   <rect x="0.5" y="0.5" width="{inner_w}" height="{inner_h}" rx="8" \
