@@ -1,74 +1,79 @@
 {
   "username": "0xAstaaa",
   "member_since": "2024-03-28",
-  "generated_at": "2026-12-16T14:20:19Z",
+  "generated_at": "2026-12-17T09:46:05Z",
   "lifetime": {
-    "commits": 626,
+    "commits": 635,
     "pull_requests": 41,
     "issues": 3,
     "reviews": 1,
     "private": 11,
-    "contributions": 712
+    "contributions": 722
   },
   "last_year": {
-    "commits": 566,
+    "commits": 568,
     "pull_requests": 41,
     "issues": 1,
     "reviews": 1,
     "private": 11,
-    "contributions": 636
+    "contributions": 639
   },
   "streak": {
     "current": 2,
     "longest": 92
   },
-  "active_days": 140,
+  "active_days": 139,
   "stars": 13,
   "followers": 10,
   "repos": {
-    "owned": 14,
+    "owned": 15,
     "private_seen": 0
   },
   "languages": [
     {
       "name": "C++",
       "color": "#f34b7d",
-      "percent": 41.8
+      "percent": 38.9
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "percent": 34.1
-    },
-    {
-      "name": "JavaScript",
-      "color": "#f1e05a",
-      "percent": 7.7
-    },
-    {
-      "name": "TypeScript",
-      "color": "#3178c6",
-      "percent": 6.6
+      "percent": 31.7
     },
     {
       "name": "C",
       "color": "#555555",
-      "percent": 4.1
+      "percent": 8.0
+    },
+    {
+      "name": "JavaScript",
+      "color": "#f1e05a",
+      "percent": 7.2
+    },
+    {
+      "name": "TypeScript",
+      "color": "#3178c6",
+      "percent": 6.2
+    },
+    {
+      "name": "Rust",
+      "color": "#dea584",
+      "percent": 2.6
     },
     {
       "name": "HTML",
       "color": "#e34c26",
-      "percent": 2.8
+      "percent": 2.6
     },
     {
       "name": "CSS",
       "color": "#663399",
-      "percent": 1.9
+      "percent": 1.8
     },
     {
       "name": "Shell",
       "color": "#89e051",
-      "percent": 0.7
+      "percent": 0.6
     },
     {
       "name": "PowerShell",
@@ -76,24 +81,19 @@
       "percent": 0.2
     },
     {
-      "name": "CMake",
-      "color": "#DA3434",
-      "percent": 0.1
-    },
-    {
       "name": "Makefile",
       "color": "#427819",
+      "percent": 0.2
+    },
+    {
+      "name": "CMake",
+      "color": "#DA3434",
       "percent": 0.1
     }
   ],
   "avatar_source": "avatar",
   "weeks": [
     [
-      {
-        "date": "2025-12-17",
-        "weekday": 3,
-        "count": 7
-      },
       {
         "date": "2025-12-18",
         "weekday": 4,
@@ -2016,7 +2016,12 @@
       {
         "date": "2026-12-16",
         "weekday": 3,
-        "count": 3
+        "count": 13
+      },
+      {
+        "date": "2026-12-17",
+        "weekday": 4,
+        "count": 0
       }
     ]
   ]
