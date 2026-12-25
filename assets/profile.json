@@ -1,104 +1,109 @@
 {
   "username": "0xAstaaa",
   "member_since": "2024-03-28",
-  "generated_at": "2026-12-24T10:18:19Z",
+  "generated_at": "2026-12-25T10:27:39Z",
   "lifetime": {
-    "commits": 643,
+    "commits": 647,
     "pull_requests": 41,
     "issues": 3,
     "reviews": 1,
     "private": 11,
-    "contributions": 730
+    "contributions": 735
   },
   "last_year": {
-    "commits": 576,
+    "commits": 580,
     "pull_requests": 41,
     "issues": 1,
     "reviews": 1,
     "private": 11,
-    "contributions": 647
+    "contributions": 652
   },
   "streak": {
-    "current": 9,
+    "current": 10,
     "longest": 92
   },
-  "active_days": 146,
-  "stars": 13,
+  "active_days": 147,
+  "stars": 14,
   "followers": 10,
   "repos": {
-    "owned": 15,
+    "owned": 16,
     "private_seen": 0
   },
   "languages": [
     {
+      "name": "JavaScript",
+      "color": "#f1e05a",
+      "percent": 29.6
+    },
+    {
       "name": "C++",
       "color": "#f34b7d",
-      "percent": 38.7
+      "percent": 28.4
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "percent": 31.5
+      "percent": 23.1
     },
     {
       "name": "C",
       "color": "#555555",
-      "percent": 7.9
-    },
-    {
-      "name": "JavaScript",
-      "color": "#f1e05a",
-      "percent": 7.1
+      "percent": 5.8
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "percent": 6.1
-    },
-    {
-      "name": "Rust",
-      "color": "#dea584",
-      "percent": 2.6
-    },
-    {
-      "name": "HTML",
-      "color": "#e34c26",
-      "percent": 2.6
+      "percent": 4.5
     },
     {
       "name": "CSS",
       "color": "#663399",
-      "percent": 1.8
+      "percent": 3.3
+    },
+    {
+      "name": "HTML",
+      "color": "#e34c26",
+      "percent": 2.0
+    },
+    {
+      "name": "Rust",
+      "color": "#dea584",
+      "percent": 1.9
     },
     {
       "name": "Shell",
       "color": "#89e051",
-      "percent": 1.3
+      "percent": 1.0
     },
     {
       "name": "PowerShell",
       "color": "#012456",
-      "percent": 0.2
+      "percent": 0.1
     },
     {
       "name": "Makefile",
       "color": "#427819",
-      "percent": 0.2
+      "percent": 0.1
     },
     {
       "name": "CMake",
       "color": "#DA3434",
       "percent": 0.1
+    },
+    {
+      "name": "Dockerfile",
+      "color": "#384d54",
+      "percent": 0.1
+    },
+    {
+      "name": "Batchfile",
+      "color": "#C1F12E",
+      "percent": 0.0
     }
   ],
   "avatar_source": "avatar",
   "weeks": [
     [
-      {
-        "date": "2025-12-25",
-        "weekday": 4,
-        "count": 0
-      },
       {
         "date": "2025-12-26",
         "weekday": 5,
@@ -2021,6 +2026,11 @@
       {
         "date": "2026-12-24",
         "weekday": 4,
+        "count": 5
+      },
+      {
+        "date": "2026-12-25",
+        "weekday": 5,
         "count": 0
       }
     ]
