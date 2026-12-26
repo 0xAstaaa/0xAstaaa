@@ -1,29 +1,29 @@
 {
   "username": "0xAstaaa",
   "member_since": "2024-03-28",
-  "generated_at": "2026-12-25T10:27:39Z",
+  "generated_at": "2026-12-26T09:54:41Z",
   "lifetime": {
-    "commits": 647,
-    "pull_requests": 41,
+    "commits": 651,
+    "pull_requests": 45,
     "issues": 3,
     "reviews": 1,
     "private": 11,
-    "contributions": 735
+    "contributions": 743
   },
   "last_year": {
-    "commits": 580,
-    "pull_requests": 41,
+    "commits": 584,
+    "pull_requests": 45,
     "issues": 1,
     "reviews": 1,
     "private": 11,
-    "contributions": 652
+    "contributions": 660
   },
   "streak": {
-    "current": 10,
+    "current": 11,
     "longest": 92
   },
-  "active_days": 147,
-  "stars": 14,
+  "active_days": 148,
+  "stars": 15,
   "followers": 10,
   "repos": {
     "owned": 16,
@@ -33,27 +33,27 @@
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "percent": 29.6
+      "percent": 31.3
     },
     {
       "name": "C++",
       "color": "#f34b7d",
-      "percent": 28.4
+      "percent": 27.7
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "percent": 23.1
+      "percent": 22.6
     },
     {
       "name": "C",
       "color": "#555555",
-      "percent": 5.8
+      "percent": 5.7
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "percent": 4.5
+      "percent": 4.4
     },
     {
       "name": "CSS",
@@ -63,17 +63,17 @@
     {
       "name": "HTML",
       "color": "#e34c26",
-      "percent": 2.0
+      "percent": 1.9
     },
     {
       "name": "Rust",
       "color": "#dea584",
-      "percent": 1.9
+      "percent": 1.8
     },
     {
       "name": "Shell",
       "color": "#89e051",
-      "percent": 1.0
+      "percent": 0.9
     },
     {
       "name": "PowerShell",
@@ -104,11 +104,6 @@
   "avatar_source": "avatar",
   "weeks": [
     [
-      {
-        "date": "2025-12-26",
-        "weekday": 5,
-        "count": 0
-      },
       {
         "date": "2025-12-27",
         "weekday": 6,
@@ -2031,6 +2026,11 @@
       {
         "date": "2026-12-25",
         "weekday": 5,
+        "count": 8
+      },
+      {
+        "date": "2026-12-26",
+        "weekday": 6,
         "count": 0
       }
     ]
