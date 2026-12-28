@@ -1,28 +1,28 @@
 {
   "username": "0xAstaaa",
   "member_since": "2024-03-28",
-  "generated_at": "2026-12-27T10:14:13Z",
+  "generated_at": "2026-12-28T11:25:17Z",
   "lifetime": {
-    "commits": 652,
+    "commits": 810,
     "pull_requests": 45,
     "issues": 3,
     "reviews": 1,
     "private": 11,
-    "contributions": 744
+    "contributions": 903
   },
   "last_year": {
-    "commits": 585,
+    "commits": 740,
     "pull_requests": 45,
     "issues": 1,
     "reviews": 1,
     "private": 11,
-    "contributions": 661
+    "contributions": 817
   },
   "streak": {
-    "current": 12,
+    "current": 14,
     "longest": 92
   },
-  "active_days": 149,
+  "active_days": 150,
   "stars": 15,
   "followers": 10,
   "repos": {
@@ -33,47 +33,47 @@
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "percent": 31.3
+      "percent": 44.1
     },
     {
       "name": "C++",
       "color": "#f34b7d",
-      "percent": 27.7
+      "percent": 22.1
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "percent": 22.6
+      "percent": 18.0
     },
     {
       "name": "C",
       "color": "#555555",
-      "percent": 5.7
-    },
-    {
-      "name": "TypeScript",
-      "color": "#3178c6",
-      "percent": 4.4
+      "percent": 4.5
     },
     {
       "name": "CSS",
       "color": "#663399",
-      "percent": 3.3
+      "percent": 3.8
+    },
+    {
+      "name": "TypeScript",
+      "color": "#3178c6",
+      "percent": 3.5
     },
     {
       "name": "HTML",
       "color": "#e34c26",
-      "percent": 1.9
+      "percent": 1.6
     },
     {
       "name": "Rust",
       "color": "#dea584",
-      "percent": 1.8
+      "percent": 1.5
     },
     {
       "name": "Shell",
       "color": "#89e051",
-      "percent": 0.9
+      "percent": 0.8
     },
     {
       "name": "PowerShell",
@@ -93,7 +93,7 @@
     {
       "name": "Dockerfile",
       "color": "#384d54",
-      "percent": 0.1
+      "percent": 0.0
     },
     {
       "name": "Batchfile",
@@ -104,11 +104,6 @@
   "avatar_source": "avatar",
   "weeks": [
     [
-      {
-        "date": "2025-12-28",
-        "weekday": 0,
-        "count": 3
-      },
       {
         "date": "2025-12-29",
         "weekday": 1,
@@ -2031,7 +2026,12 @@
       {
         "date": "2026-12-27",
         "weekday": 0,
-        "count": 0
+        "count": 158
+      },
+      {
+        "date": "2026-12-28",
+        "weekday": 1,
+        "count": 1
       }
     ]
   ]
