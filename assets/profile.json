@@ -1,22 +1,22 @@
 {
   "username": "0xAstaaa",
   "member_since": "2024-03-28",
-  "generated_at": "2026-12-28T11:25:17Z",
+  "generated_at": "2026-12-29T10:55:32Z",
   "lifetime": {
-    "commits": 810,
+    "commits": 812,
     "pull_requests": 45,
     "issues": 3,
     "reviews": 1,
     "private": 11,
-    "contributions": 903
+    "contributions": 905
   },
   "last_year": {
-    "commits": 740,
+    "commits": 742,
     "pull_requests": 45,
     "issues": 1,
     "reviews": 1,
     "private": 11,
-    "contributions": 817
+    "contributions": 819
   },
   "streak": {
     "current": 14,
@@ -33,47 +33,47 @@
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "percent": 44.1
+      "percent": 45.6
     },
     {
       "name": "C++",
       "color": "#f34b7d",
-      "percent": 22.1
+      "percent": 21.4
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "percent": 18.0
+      "percent": 17.5
     },
     {
       "name": "C",
       "color": "#555555",
-      "percent": 4.5
+      "percent": 4.4
     },
     {
       "name": "CSS",
       "color": "#663399",
-      "percent": 3.8
+      "percent": 3.7
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "percent": 3.5
+      "percent": 3.4
     },
     {
       "name": "HTML",
       "color": "#e34c26",
-      "percent": 1.6
+      "percent": 1.5
     },
     {
       "name": "Rust",
       "color": "#dea584",
-      "percent": 1.5
+      "percent": 1.4
     },
     {
       "name": "Shell",
       "color": "#89e051",
-      "percent": 0.8
+      "percent": 0.7
     },
     {
       "name": "PowerShell",
@@ -104,11 +104,6 @@
   "avatar_source": "avatar",
   "weeks": [
     [
-      {
-        "date": "2025-12-29",
-        "weekday": 1,
-        "count": 0
-      },
       {
         "date": "2025-12-30",
         "weekday": 2,
@@ -2031,7 +2026,12 @@
       {
         "date": "2026-12-28",
         "weekday": 1,
-        "count": 1
+        "count": 3
+      },
+      {
+        "date": "2026-12-29",
+        "weekday": 2,
+        "count": 0
       }
     ]
   ]
