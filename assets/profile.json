@@ -1,22 +1,22 @@
 {
   "username": "0xAstaaa",
   "member_since": "2024-03-28",
-  "generated_at": "2026-12-30T10:41:56Z",
+  "generated_at": "2026-12-31T10:50:30Z",
   "lifetime": {
-    "commits": 925,
+    "commits": 1029,
     "pull_requests": 45,
     "issues": 3,
     "reviews": 1,
     "private": 11,
-    "contributions": 1018
+    "contributions": 1122
   },
   "last_year": {
-    "commits": 855,
+    "commits": 959,
     "pull_requests": 45,
     "issues": 1,
     "reviews": 1,
     "private": 11,
-    "contributions": 932
+    "contributions": 1036
   },
   "streak": {
     "current": 16,
@@ -104,11 +104,6 @@
   "avatar_source": "avatar",
   "weeks": [
     [
-      {
-        "date": "2025-12-31",
-        "weekday": 3,
-        "count": 0
-      },
       {
         "date": "2026-01-01",
         "weekday": 4,
@@ -2026,12 +2021,17 @@
       {
         "date": "2026-12-29",
         "weekday": 2,
-        "count": 17
+        "count": 88
       },
       {
         "date": "2026-12-30",
         "weekday": 3,
-        "count": 1
+        "count": 34
+      },
+      {
+        "date": "2026-12-31",
+        "weekday": 4,
+        "count": 0
       }
     ]
   ]
